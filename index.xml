@@ -697,7 +697,11 @@
     </link>
 
     <link>
-      <title>Host checker</title>
+      <title>Host checker local</title>
+      <ref>../cinfdata_setup/cinf_common/host_checker.php</ref>
+    </link>
+    <link>
+      <title>Host checker cinfdata</title>
       <ref>cinf_common/host_checker.php</ref>
     </link>
     <link>

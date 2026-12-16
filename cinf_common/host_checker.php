@@ -1,30 +1,24 @@
 <?php
 # This page presents the host status of devices as gathered by https://github.com/CINF/machines/rasppi42/host_status.py
-include("../common_functions_v2.php");
+include("../../cinfdata/common_functions_v2.php");
+
+$extra = "    <script src=\"https://cdnjs.cloudflare.com/ajax/libs/sortable/0.8.0/js/sortable.min.js\"></script>\n";
+$extra .= "    <link rel=\"stylesheet\" type=\"text/css\" href=\"https://cdnjs.cloudflare.com/ajax/libs/sortable/0.8.0/css/sortable-theme-finder.min.css\" />";
+echo(html_header(includehead: $extra));
+
 $db = std_db();
 
 $query = 'select id, time, host, port, location, purpose, attr from host_checker';
 $stmt  = $db->prepare($query);
 $stmt->execute();
 while ($row = $stmt->fetch(PDO::FETCH_BOTH)){
-  if (sizeof($row["attr"]) > 0){
+  if (strlen($row["attr"]) > 0){
     $data[] = json_decode($row["attr"], True);
   }
   else{
     $data[] = array("hostname" => $row["host"], "location" => "<i>" . $row["location"] . "</i>");
   }
 }
-?>
-<html>
-<head>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sortable/0.8.0/js/sortable.min.js"></script>
-<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/sortable/0.8.0/css/sortable-theme-finder.min.css" />
-
-</head>
-
-<body>
-<?php
 echo("<table class=\"sortable-theme-finder\" data-sortable>\n");
 echo("<thead>");
 echo("<th>&nbsp;</th><th>Hostname</th><th>Port</th><th>Uptime</th><th>Load</th><th>Setup</th><th>Description</th><th>Apt</th><th>Git PyExpLabSys</th><th>Git machines</th><th>Temperature</th><th>Python</th><th>OS</th><th>Model</th><th>Last check</th>");
@@ -45,7 +39,6 @@ for ($i=0; $i<sizeof($data); $i++){
   echo("<td>" . $data[$i]['port'] . "</td>");
   # Uptime / load
   if ($data[$i]['up_or_down'] == false){
-    #echo("<td colspan=2><b>Host is down</b></td>"); # colspan=2 interferes with sortable
     echo("<td><b>Host is</b></td>");
     echo("<td><b>down</b></td>");
   }else{
@@ -78,7 +71,8 @@ for ($i=0; $i<sizeof($data); $i++){
   # End-of-row
   echo("</tr>\n");
 }
-echo("</tbody></table>");
+echo("</tbody></table>\n");
+echo __FILE__; # tmp marker to indicate location of file
+echo("    </div>\n    </div>\n");
+echo("  </body>\n</html>");
 ?>
-</body>
-</html>
