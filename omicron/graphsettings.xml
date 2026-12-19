@@ -385,13 +385,13 @@
 	    <data_channel>rasppi98:omicron_ana_pressure</data_channel>
 	    <label>Analysis chamber pressure [mbar]</label>
 	    <color>#0000FF</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_ana_pressure") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_ana_pressure") and time > from_unixtime({from})</old_data_query>
 	  </plot0>
 	  <plot1>
 	    <data_channel>rasppi98:omicron_prep_pressure</data_channel>
 	    <label>Prep chamber pressure [mbar]</label>
 	    <color>#FF0000</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_prep_pressure") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_prep_pressure") and time > from_unixtime({from})</old_data_query>
 	  </plot1>
 	</figure>
       </container0>
@@ -479,19 +479,19 @@
 	    <data_channel>rasppi98:omicron_roughing_1_ana</data_channel>
 	    <label>Rough ana [mbar]</label>
 	    <color>#088A08</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_roughing_1_ana") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_roughing_1_ana") and time > from_unixtime({from})</old_data_query>
 	  </plot0>
 	  <plot1>
 	    <data_channel>rasppi98:omicron_roughing_2_prep</data_channel>
 	    <label>Rough prep [mbar]</label>
 	    <color>#00FF00</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_roughing_2_prep") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_roughing_2_prep") and time > from_unixtime({from})</old_data_query>
 	  </plot1>
 	  <plot2>
 	    <data_channel>rasppi98:omicron_roughing_3_diff</data_channel>
 	    <label>Rough diff [mbar]</label>
 	    <color>#D7DF01</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_roughing_3_diff") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_roughing_3_diff") and time > from_unixtime({from})</old_data_query>
 	  </plot2>
 	</figure>
       </container2>
@@ -519,7 +519,7 @@
 	    <data_channel>rasppi08:omicron_nanobeam_pressure</data_channel>
 	    <label>Main pressure [mbar]</label>
 	    <color>#00AAA0</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_nanobeam_pressure") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_nanobeam_pressure") and time > from_unixtime({from})</old_data_query>
 	  </plot0>
 	</figure>
       </container3>
@@ -547,7 +547,7 @@
 	    <data_channel>rasppi08:omicron_nanobeam_temperature</data_channel>
 	    <label>Temperature [C]</label>
 	    <color>#17DF01</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_nanobeam_temperature") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_nanobeam_temperature") and time > from_unixtime({from})</old_data_query>
 	  </plot0>
 	</figure>
       </container4>
@@ -585,19 +585,19 @@
 	    <data_channel>rasppi20:omicron_chiller_temperature</data_channel>
 	    <label>Temperature Anode Cooling [C]</label>
 	    <color>#0000FF</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_temperature") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_temperature") and time > from_unixtime({from})</old_data_query>
 	  </plot0>
 	  <plot1>
 	    <data_channel>rasppi20:omicron_chiller_temperature_ambient</data_channel>
 	    <label>Temperature Ambient [C]</label>
 	    <color>#FF0000</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_temperature_ambient") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_temperature_ambient") and time > from_unixtime({from})</old_data_query>
 	  </plot1>
 	  <plot2>
 	    <data_channel>rasppi20:omicron_chiller_temperature_setpoint</data_channel>
 	    <label>Temperature setpoint [C]</label>
 	    <color>#00FF00</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_temperature_setpoint") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_temperature_setpoint") and time > from_unixtime({from})</old_data_query>
 	  </plot2>
 	</figure>
       </container0>
@@ -671,7 +671,7 @@
 	    <data_channel>rasppi20:omicron_chiller_flow</data_channel>
 	    <label>Flow [L/min]</label>
 	    <color>#000000</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_flow") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_flow") and time > from_unixtime({from})</old_data_query>
 	  </plot0>
 	</figure>
       </container2>
@@ -700,7 +700,7 @@
 	    <data_channel>rasppi20:omicron_chiller_pressure</data_channel>
 	    <label>Pressure [bar]</label>
 	    <color>#D7DF01</color>
-	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_pressure") and unix_timestamp(time) > {from}</old_data_query>
+	    <old_data_query>select unix_timestamp(time), value from dateplots_omicron where type=(SELECT id FROM dateplots_descriptions where codename="omicron_chiller_pressure") and time > from_unixtime({from})</old_data_query>
 	  </plot0>
 	</figure>
       </container3>
